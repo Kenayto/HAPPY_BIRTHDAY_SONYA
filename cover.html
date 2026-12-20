@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08070d">
+  <title>HAPPY BIRTHDAY SONYA — QR</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;overflow:auto;background:radial-gradient(ellipse at 50% 15%,#4a1834 0%,#170d1b 48%,#08070d 100%);color:#fff3f8;font-family:'DM Sans',Arial,sans-serif}
+    .print-page{min-height:100svh;display:grid;place-items:center;padding:24px}
+    .print-card{width:min(94vw,560px);min-height:680px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 20px 34px;overflow:hidden;border:1px solid #ee8db344;border-radius:28px;background:linear-gradient(155deg,#24101fdd,#100b17f2);box-shadow:0 24px 80px #0008,inset 0 0 45px #f06b9e12}
+    .print-card:before,.print-card:after{content:'♡';position:absolute;color:#ee8db3;opacity:.22;pointer-events:none}
+    .print-card:before{font-size:100px;top:15px;left:22px;transform:rotate(-18deg)}
+    .print-card:after{font-size:128px;bottom:15px;right:18px;transform:rotate(15deg)}
+    .eyebrow{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:#f4a8c6;margin:0 0 10px;z-index:1}
+    .print-title{font-family:'Playfair Display',Georgia,serif;font-size:clamp(2rem,8vw,3.2rem);line-height:1.04;margin:0 0 8px;color:#ffe7f0;text-shadow:0 4px 24px #e83d7d55;z-index:1}
+    .print-sub{font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;color:#f3a5c4;margin:0 0 8px;z-index:1}
+    .heart-stage{width:min(78vw,390px);height:min(75vw,360px);position:relative;display:grid;place-items:center;margin:14px auto 10px;z-index:1}
+    .heart-stage svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 15px 26px #e83d7d44)}
+    .qr-frame{position:relative;z-index:2;background:#fff8fb;padding:12px;border:3px solid #ed7da9;border-radius:18px;box-shadow:0 8px 30px #08070d80}
+    #qr{width:clamp(180px,49vw,230px);height:clamp(180px,49vw,230px);display:block}
+    .print-note{max-width:330px;line-height:1.55;font-size:.83rem;color:#eac8d7;margin:12px auto 0;z-index:1}
+    .print-url{font-size:.65rem;overflow-wrap:anywhere;color:#b88a9e;margin:10px auto 0;max-width:90%;z-index:1}
+    .download-btn{margin-top:20px;border:1px solid #f08bb4;background:linear-gradient(135deg,#ee6f9f,#a92b5c);color:white;border-radius:999px;padding:12px 22px;font:600 .85rem 'DM Sans',Arial,sans-serif;cursor:pointer;box-shadow:0 8px 25px #e83d7d35;z-index:2}
+    .download-btn:disabled{opacity:.5;cursor:wait}
+    @media print{body{background:#08070d}.print-page{padding:0}.print-card{width:100vw;min-height:100vh;border:0;border-radius:0;box-shadow:none}}
+  </style>
+</head>
+<body>
+  <main class="print-page">
+    <section class="print-card">
+      <p class="eyebrow">a little birthday surprise</p>
+      <h1 class="print-title">HAPPY BIRTHDAY<br>SONYA</h1>
+      <p class="print-sub">scan for a little surprise ♡</p>
+      <div class="heart-stage" aria-label="QR-код у рожевому серці">
+        <svg viewBox="0 0 500 450" aria-hidden="true"><defs><linearGradient id="heartGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb5d0"/><stop offset=".52" stop-color="#e94d87"/><stop offset="1" stop-color="#9f1749"/></linearGradient></defs><path d="M250 424 C218 393 39 270 24 153 C10 43 144 -8 250 104 C356 -8 490 43 476 153 C461 270 282 393 250 424Z" fill="url(#heartGradient)" stroke="#ffd8e7" stroke-width="7"/></svg>
+        <div class="qr-frame"><div id="qr" aria-label="QR-код для відкриття сайту"></div></div>
+      </div>
+      <p class="print-note">Наведи камеру на QR-код, щоб відкрити привітання для Соні.</p>
+      <p id="url" class="print-url"></p>
+      <button id="download" class="download-btn" type="button">Зберегти QR-картинку ♥</button>
+    </section>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    const destination = new URL('./index.html', location.href).href;
+    document.getElementById('url').textContent = destination;
+    const qrTarget = document.getElementById('qr');
+    if (window.QRCode) {
+      new QRCode(qrTarget, {
+        text: destination,
+        width: 230,
+        height: 230,
+        colorDark: '#19000a',
+        colorLight: '#fff8fb',
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    } else {
+      qrTarget.textContent = 'Не вдалося завантажити QR-код. Перевір підключення до інтернету.';
+    }
+
+    document.getElementById('download').addEventListener('click', () => {
+      const qrCanvas = qrTarget.querySelector('canvas');
+      if (!qrCanvas) return;
+      const canvas = document.createElement('canvas');
+      canvas.width = 1200;
+      canvas.height = 1400;
+      const ctx = canvas.getContext('2d');
+      const bg = ctx.createLinearGradient(0, 0, 1200, 1400);
+      bg.addColorStop(0, '#24101f');
+      bg.addColorStop(1, '#08070d');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 1200, 1400);
+      ctx.fillStyle = '#f4a8c6';
+      ctx.font = '26px Arial';
+      ctx.textAlign = 'center';
+      ctx.fillText('A LITTLE BIRTHDAY SURPRISE', 600, 145);
+      ctx.fillStyle = '#ffe7f0';
+      ctx.font = 'bold 76px Georgia';
+      ctx.fillText('HAPPY BIRTHDAY', 600, 245);
+      ctx.fillText('SONYA', 600, 335);
+      ctx.save();
+      ctx.translate(600, 785);
+      ctx.beginPath();
+      ctx.moveTo(0, 380);
+      ctx.bezierCurveTo(-75, 310, -420, 105, -420, -120);
+      ctx.bezierCurveTo(-420, -365, -130, -390, 0, -180);
+      ctx.bezierCurveTo(130, -390, 420, -365, 420, -120);
+      ctx.bezierCurveTo(420, 105, 75, 310, 0, 380);
+      const heart = ctx.createLinearGradient(-350, -300, 350, 350);
+      heart.addColorStop(0, '#ffb5d0'); heart.addColorStop(.55, '#e94d87'); heart.addColorStop(1, '#9f1749');
+      ctx.fillStyle = heart; ctx.fill();
+      ctx.restore();
+      ctx.fillStyle = '#fff8fb';
+      ctx.strokeStyle = '#ed7da9'; ctx.lineWidth = 12;
+      const qx = 600 - 255, qy = 785 - 255;
+      ctx.beginPath(); ctx.roundRect(qx - 18, qy - 18, 546, 546, 34); ctx.fill(); ctx.stroke();
+      ctx.drawImage(qrCanvas, qx, qy, 510, 510);
+      ctx.fillStyle = '#f5c5d8'; ctx.font = '30px Arial';
+      ctx.fillText('SCAN FOR A LITTLE SURPRISE ♡', 600, 1260);
+      ctx.fillStyle = '#c99bad'; ctx.font = '18px Arial';
+      ctx.fillText(destination, 600, 1310, 1050);
+      const link = document.createElement('a');
+      link.download = 'HAPPY_BIRTHDAY_SONYA_QR.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
+  </script>
+</body>
+</html>

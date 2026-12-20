@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08070d">
+  <meta name="description" content="A little birthday surprise for Sonya">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="HAPPY BIRTHDAY SONYA 💗">
+  <meta property="og:description" content="A little birthday surprise for Sonya">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Happy Birthday, Sonya ❤️</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app" aria-live="polite">
+    <section id="rain-screen" class="screen rain-screen active" aria-label="Дощик із сердечок">
+      <div id="rain" class="rain" aria-hidden="true"></div>
+      <div id="countdown-fx" class="countdown-fx" aria-hidden="true"></div>
+      <button id="start-countdown" class="screen-hit" aria-label="Почати привітання"><span class="tap-hint">Торкнися, щоб почати</span></button>
+      <div id="countdown-word" class="countdown-word" aria-live="assertive"></div>
+    </section>
+
+    <section id="character-screen" class="screen character-screen" aria-label="Привітання з персонажем">
+      <div id="character-bubbles" class="bubble-layer" aria-hidden="true"></div>
+      <div class="stars" aria-hidden="true"></div>
+      <div class="character-wrap">
+        <img id="character-image" src="assets/images/character.png" alt="Персонаж для привітання" onerror="this.style.display='none';document.getElementById('character-fallback').hidden=false">
+        <div id="character-fallback" class="character-fallback" hidden>🎂<span>♡</span></div>
+        <h1>З ДНЕМ НАРОДЖЕННЯ</h1>
+        <p>ДЛЯ НАЙКРАЩОЇ ДІВЧИНИ</p>
+      </div>
+      <button class="screen-hit" data-next="card-screen" aria-label="Відкрити листівку"></button>
+      <button class="back-button" data-back aria-label="Назад">←</button>
+      <span class="tap-hint character-hint">натисни щоб відкрити твій лист</span>
+    </section>
+
+    <section id="card-screen" class="screen card-screen" aria-label="Листівка з фотографіями">
+      <div id="card-bubbles" class="bubble-layer" aria-hidden="true"></div>
+      <div class="card-stage">
+        <article id="card" class="card">
+          <div class="card-cover card-face">
+            <div class="cover-decoration">✦</div>
+            <div class="cover-photo-pair" aria-label="Фотографії на обкладинці">
+              <img src="assets/images/cover_01.jpg" alt="Обкладинка — фото 1">
+              <img src="assets/images/cover_02.jpg" alt="Обкладинка — фото 2">
+            </div>
+            <div class="cover-heart">♥</div>
+            <p class="cover-small">маленька колекція спогадів</p>
+            <p class="cover-title">FOR SONYA</p>
+            <p class="cover-instruction">Swipe to open</p>
+          </div>
+          <div class="card-inside card-face">
+            <p class="inside-note" id="page-note">little moments, big memories ♡</p>
+            <div class="photo-pair" id="photo-pair"></div>
+            <p class="page-number" id="page-number"></p>
+          </div>
+        </article>
+        <div id="swipe-catcher" class="swipe-catcher" aria-label="Гортати листівку"></div>
+      </div>
+      <button class="back-button" data-back aria-label="Назад">←</button>
+      <div class="page-controls">
+        <button id="prev-page" class="page-arrow" aria-label="Попередня сторінка">←</button>
+        <span id="page-counter">Обкладинка</span>
+        <button id="next-page" class="page-arrow" aria-label="Наступна сторінка">→</button>
+      </div>
+      <p class="gesture-hint">Проведи пальцем справа наліво, щоб перегорнути</p>
+    </section>
+
+    <section id="portrait-screen" class="screen portrait-screen" aria-label="Особливе фото перед фіналом">
+      <div id="portrait-bubbles" class="bubble-layer" aria-hidden="true"></div>
+      <div class="stars" aria-hidden="true"></div>
+      <div class="portrait-moment-content">
+        <p class="portrait-moment-caption">І наостанок — ще один особливий момент</p>
+        <img class="portrait-moment-photo" src="assets/images/final_heart.jpg" alt="Особливе фото Соні">
+        <p class="portrait-moment-note">Цей спогад — теж назавжди ♡</p>
+        <button id="portrait-continue" class="restart-button">Далі до нашого серця ♥</button>
+      </div>
+      <button class="screen-hit" aria-label="Перейти до фотосерця"></button>
+      <button class="back-button" data-back aria-label="Назад">←</button>
+    </section>
+
+    <section id="final-screen" class="screen final-screen" aria-label="Сердечко з 27 анімованих спогадів">
+      <div id="final-bubbles" class="bubble-layer" aria-hidden="true"></div>
+      <div class="stars" aria-hidden="true"></div>
+      <p class="final-caption">Усі ці миті — в одному великому серці</p>
+      <div id="photo-heart" class="photo-heart" aria-label="Серце, складене з 27 анімованих GIF"></div>
+      <h2>З 20-річчям, Сонечко!<span>♡</span></h2>
+      <button class="back-button" data-back aria-label="Назад">←</button>
+      <button id="restart" class="restart-button">Переглянути ще раз ↻</button>
+    </section>
+  </main>
+  <audio id="background-music" preload="auto" loop hidden aria-hidden="true">
+    <source src="assets/music/background.mp3" type="audio/mpeg">
+  </audio>
+  <script src="script.js"></script>
+</body>
+</html>
